@@ -4,16 +4,19 @@ import Link from "next/link";
 import { FaExclamationTriangle } from "react-icons/fa";
 
 export default function DeleteAccount() {
+  const [email, setEmail] = useState("");
   const [confirmText, setConfirmText] = useState("");
   const [isChecked, setIsChecked] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // Function to handle deletion
-  const handleDelete = (e: { preventDefault: () => void }) => {
-    e.preventDefault();
+  const canDelete =
+    email.trim() !== "" &&
+    confirmText.toLowerCase() === "delete my account" &&
+    isChecked;
 
-    // Show loading state
+  const handleDelete = (e: React.FormEvent) => {
+    e.preventDefault();
     setLoading(true);
 
     // Simulate API call
@@ -23,16 +26,10 @@ export default function DeleteAccount() {
     }, 1500);
   };
 
-  // Check if deletion can proceed
-  const canDelete =
-    confirmText.toLowerCase() === "delete my account" && isChecked;
-
   return (
-    <div className="font-instrument-sans pt-[30px]  text-gray-800 bg-gray-50 min-h-screen">
-      x
+    <div className="font-instrument-sans pt-[30px] text-gray-800 bg-gray-50 min-h-screen flex flex-col">
       {showSuccess ? (
-        /* Success message */
-        <section className="py-24 bg-white">
+        <section className="py-24 bg-white flex-1">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-md mx-auto bg-white rounded-xl shadow-md p-8 text-center">
               <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -69,8 +66,7 @@ export default function DeleteAccount() {
           </div>
         </section>
       ) : (
-        /* Delete account form */
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-white flex-1">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mx-auto">
               <div className="text-center mb-12">
@@ -83,73 +79,80 @@ export default function DeleteAccount() {
 
               <div className="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 mt-0.5">
-                    <FaExclamationTriangle className="text-red-500 w-5 h-5" />
-                  </div>
+                  <FaExclamationTriangle className="text-red-500 w-5 h-5 mt-1" />
                   <div className="ml-3">
                     <h3 className="text-lg font-semibold text-red-700">
                       Warning: This action cannot be undone
                     </h3>
-                    <div className="mt-2 text-sm text-red-600">
-                      <p className="mb-2">
-                        When you delete your Payton account:
-                      </p>
-                      <ul className="list-disc pl-5 space-y-1">
-                        <li>
-                          All your payment history and saved bill information
-                          will be permanently removed
-                        </li>
-                        <li>Any scheduled payments will be cancelled</li>
-                        <li>
-                          You will lose access to all account services
-                          immediately
-                        </li>
-                        <li>This process cannot be reversed once completed</li>
-                      </ul>
-                    </div>
+                    <ul className="list-disc pl-5 mt-2 text-sm text-red-600 space-y-1">
+                      <li>
+                        All your payment history and saved bill information will
+                        be permanently removed.
+                      </li>
+                      <li>Any scheduled payments will be cancelled.</li>
+                      <li>
+                        You will lose access to all account services
+                        immediately.
+                      </li>
+                      <li>This process cannot be reversed once completed.</li>
+                    </ul>
                   </div>
                 </div>
               </div>
 
               <form onSubmit={handleDelete} className="space-y-8">
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
-                  <h3 className="text-lg font-semibold mb-4">
+                <div className="bg-white border border-gray-200 rounded-lg p-6 space-y-6">
+                  <h3 className="text-lg font-semibold">
                     Confirm Account Deletion
                   </h3>
 
-                  <div className="mb-6">
+                  {/* Email input */}
+                  <div>
                     <label className="block text-gray-700 mb-2">
-                      Please type &quot;delete my account&quot; to confirm:
+                      Your Email Address:
+                    </label>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[#B48EF7] focus:border-[#B48EF7] outline-none transition"
+                      placeholder="you@example.com"
+                    />
+                  </div>
+
+                  {/* Confirmation Text */}
+                  <div>
+                    <label className="block text-gray-700 mb-2">
+                      Type &quot;delete my account&quot; to confirm:
                     </label>
                     <input
                       type="text"
                       value={confirmText}
                       onChange={(e) => setConfirmText(e.target.value)}
+                      required
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-[#B48EF7] focus:border-[#B48EF7] outline-none transition"
                       placeholder="delete my account"
                     />
                   </div>
 
+                  {/* Checkbox */}
                   <div className="flex items-start">
-                    <div className="flex items-center h-5">
-                      <input
-                        id="terms"
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => setIsChecked(!isChecked)}
-                        className="w-4 h-4 text-[#B48EF7] border-gray-300 rounded focus:ring-[#B48EF7]"
-                      />
-                    </div>
-                    <div className="ml-3">
-                      <label htmlFor="terms" className="text-sm text-gray-700">
-                        I understand that this action is permanent and cannot be
-                        reversed. All my data will be deleted according to the
-                        Payton privacy policy.
-                      </label>
-                    </div>
+                    <input
+                      type="checkbox"
+                      checked={isChecked}
+                      onChange={() => setIsChecked(!isChecked)}
+                      className="w-4 h-4 text-[#B48EF7] border-gray-300 rounded focus:ring-[#B48EF7]"
+                    />
+                    <label className="ml-2 text-sm text-gray-700">
+                      I understand that this action is permanent and cannot be
+                      reversed. All my data will be deleted according to the
+                      Payton privacy policy.
+                    </label>
                   </div>
                 </div>
 
+                {/* Actions */}
                 <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
                   <Link
                     href="/settings"
@@ -160,11 +163,11 @@ export default function DeleteAccount() {
                   <button
                     type="submit"
                     disabled={!canDelete || loading}
-                    className={`w-full sm:w-auto px-6 py-3 rounded-full font-medium text-center ${
+                    className={`w-full sm:w-auto px-6 py-3 rounded-full font-medium ${
                       canDelete && !loading
                         ? "bg-red-600 text-white hover:bg-red-700"
                         : "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    } transition-colors flex justify-center items-center`}
+                    } flex justify-center items-center transition-colors`}
                   >
                     {loading ? (
                       <>
@@ -181,12 +184,12 @@ export default function DeleteAccount() {
                             r="10"
                             stroke="currentColor"
                             strokeWidth="4"
-                          ></circle>
+                          />
                           <path
                             className="opacity-75"
                             fill="currentColor"
                             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                          ></path>
+                          />
                         </svg>
                         Processing...
                       </>
@@ -197,12 +200,12 @@ export default function DeleteAccount() {
                 </div>
               </form>
 
+              {/* Support */}
               <div className="mt-12 p-6 bg-gray-50 rounded-lg">
                 <h3 className="text-lg font-semibold mb-4">Need Help?</h3>
                 <p className="text-gray-600 mb-4">
-                  If you&apos;re experiencing issues with our service or have
-                  concerns, our support team is here to help before you make
-                  this decision.
+                  If you&apos;re experiencing issues or have concerns, our
+                  support team is here to help before you make this decision.
                 </p>
                 <Link
                   href="/contact"
@@ -215,8 +218,9 @@ export default function DeleteAccount() {
           </div>
         </section>
       )}
+
       {/* Footer */}
-      <footer className="bg-gray-800 text-white py-12 mt-auto">
+      <footer className="bg-gray-800 text-white py-12 mt-12">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <Link href="/" className="text-2xl font-bold block mb-6">
@@ -228,29 +232,22 @@ export default function DeleteAccount() {
               your payments in one secure app.
             </p>
           </div>
-
           <div className="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm mb-4 md:mb-0">
-              © {new Date().getFullYear()} Payton. All rights reserved.
+            <p className="text-sm text-gray-400">
+              &copy; 2025 Payton. All rights reserved.
             </p>
-            <div className="flex space-x-6">
+            <div className="flex space-x-6 mt-4 md:mt-0">
               <Link
                 href="/privacy"
-                className="text-gray-400 hover:text-[#B48EF7] text-sm transition-colors"
+                className="text-gray-400 hover:text-white text-sm"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="text-gray-400 hover:text-[#B48EF7] text-sm transition-colors"
+                className="text-gray-400 hover:text-white text-sm"
               >
                 Terms of Service
-              </Link>
-              <Link
-                href="/contact"
-                className="text-gray-400 hover:text-[#B48EF7] text-sm transition-colors"
-              >
-                Contact Us
               </Link>
             </div>
           </div>

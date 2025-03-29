@@ -65,7 +65,7 @@ export default function AboutUs() {
   ];
 
   return (
-    <div className="font-instrument-sans text-gray-800 bg-gray-50 min-h-screen">
+    <div className="font-instrument-sans pt-[30px]  text-gray-800 bg-gray-50 min-h-screen">
       {/* Hero Section */}
       <section className="bg-white py-24 relative overflow-hidden">
         <svg

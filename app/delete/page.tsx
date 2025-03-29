@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { FaChevronLeft, FaExclamationTriangle } from "react-icons/fa";
+import { FaExclamationTriangle } from "react-icons/fa";
 
 export default function DeleteAccount() {
   const [confirmText, setConfirmText] = useState("");
@@ -28,26 +28,8 @@ export default function DeleteAccount() {
     confirmText.toLowerCase() === "delete my account" && isChecked;
 
   return (
-    <div className="font-instrument-sans text-gray-800 bg-gray-50 min-h-screen">
-      {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-6">
-            <Link href="/" className="text-2xl font-bold">
-              <span className="text-[#B48EF7] opacity-80">Pay</span>
-              <span className="text-gray-600">ton</span>
-            </Link>
-            <Link
-              href="/settings"
-              className="flex items-center text-gray-500 hover:text-[#B48EF7] transition-colors"
-            >
-              <FaChevronLeft className="mr-2" />
-              <span>Back to Settings</span>
-            </Link>
-          </div>
-        </div>
-      </header>
-
+    <div className="font-instrument-sans pt-[30px]  text-gray-800 bg-gray-50 min-h-screen">
+      x
       {showSuccess ? (
         /* Success message */
         <section className="py-24 bg-white">
@@ -233,7 +215,6 @@ export default function DeleteAccount() {
           </div>
         </section>
       )}
-
       {/* Footer */}
       <footer className="bg-gray-800 text-white py-12 mt-auto">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

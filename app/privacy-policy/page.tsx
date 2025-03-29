@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function PrivacyPolicy() {
   return (
-    <div className="font-instrument-sans text-gray-800 bg-gray-50 min-h-screen">
+    <div className="font-instrument-sans w-full pt-[30px] text-gray-800 bg-gray-50 min-h-screen">
       {/* Privacy Policy Content */}
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="max-w-4xl mx-auto">

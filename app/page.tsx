@@ -507,7 +507,7 @@ export default function Home() {
                 <span>Download on App Store</span>
               </Link>
               <Link
-                href="#"
+                href="https://play.google.com/store/apps/details?id=com.payton.app&pcampaignid=web_share"
                 className="flex items-center justify-center gap-2 bg-white text-gray-800 border border-gray-200 px-8 py-4 rounded-xl font-medium hover:border-[#B48EF7] hover:text-[#B48EF7] hover:shadow-md transition-all"
               >
                 <FaGooglePlay className="text-2xl" />

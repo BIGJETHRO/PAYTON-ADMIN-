@@ -384,7 +384,7 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-10">
+            {/* <div className="grid md:grid-cols-3 gap-10">
               <div className="p-8 bg-gray-50 rounded-xl">
                 <div className="text-[#B48EF7] text-4xl font-bold mb-3 opacity-80">
                   500K+
@@ -403,7 +403,7 @@ export default function Home() {
                 </div>
                 <div className="text-gray-600">Bills Paid Monthly</div>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </section>
